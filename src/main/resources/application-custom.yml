@@ -1,0 +1,47 @@
+hzero:
+  oauth:
+    # oauth基础地址【根据后端服务地址进行配置】*
+    base-url: ${HZERO_OAUTH_BASE_URL:http://dev.hzero.org:8080/oauth}
+    login:
+      # oauth模板：main/slide/animate
+      default-template: ${HZERO_OAUTH_LOGIN_DEFAULT_TEMPLATE:animate}
+      # 跳转到默认登录成功地址时使用的客户端ID
+      default-client-id: ${HZERO_OAUTH_LOGIN_DEFAULT_CLIENT_ID:hzero-front-dev}
+      # 默认登录成功跳转地址【根据实际情况调整】*
+      success-url: ${HZERO_OAUTH_LOGIN_SUCCESS_URL:http://dev.hzero.org/workplace}
+      # 密码防重放缓存过期时间，单位(天)
+      pass-replay-expire: ${HZERO_OAUTH_LOGIN_PASS_REPLAY_EXPIRE:30}
+      # 登录密码是否加密传输
+      password-encrypt: ${HZERO_OAUTH_LOGIN_PASSWORD_ENCRYPT:true}
+      # 登录账号是否加密传输
+      account-encrypt: ${HZERO_OAUTH_LOGIN_ACCOUNT_ENCRYPT:false}
+    # 令牌自动续期
+    access-token-auto-renewal: ${HZERO_OAUTH_ACCESS_TOKEN_AUTO_RENEWAL:false}
+  lite:
+    # 刷新权限到数据库
+    refresh-permission: ${HZERO_LITE_REFRESH_PERMISSION:true}
+    # 文件预览配置，使用到时根据需要进行配置
+  file:
+    only-office:
+      doc-server-url: ${HZERO_FILE_DOC_SERVER_URL:http://document.hzero.org:7000/document}
+      converter-url: ${HZERO_FILE_DOC_SERVER_CONVERTER_URL:http://document.hzero.org:8000/converter}
+      call-back-url: ${HZERO_FILE_CALL_BACK_URL:http://dev.hzero.org:8080/hfle/v1/only-office/save}
+    gateway-path: ${HZERO_FILE_BASE_URL:http://dev.hzero.org:8080/hfle}
+  # 分布式锁配置（接口平台模块或其他需要使用分布式事务的需要维护）
+  lock:
+    pattern: ${HZERO_LOCK_PATTERN:single}
+    single-server:
+      address: ${HZERO_LOCK_REDIS_HOST:redis.hzero.org}
+      port: ${HZERO_LOCK_REDIS_PORT:6399}
+      database: ${HZERO_LOCK_REDIS_DATABASE:1}
+      password: ${HZERO_LOCK_REDIS_PASSWORD:}
+  # 网关鉴权配置（此配置由于如“v2/choerodon/api-docs”地址将不受控制，建议生成环境建议加上此配置，即接口不开放出去）
+  gateway:
+    helper:
+      permission:
+        internal-paths:
+          - /oauth/admin/**
+#          - v2/choerodon/api-docs
+  workflow:
+    # WEB域名称
+    web-domain-name: ${HWKF_WEB_DOMAIN_NAME:dev.hzero.org}

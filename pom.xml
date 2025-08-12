@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.hzero</groupId>
+        <artifactId>hzero-lite-parent</artifactId>
+        <version>1.9.3.RELEASE</version>
+    </parent>
+    <artifactId>hzero-lite-app</artifactId>
+
+    <dependencies>
+        <!-- HZERO核心版本 -->
+        <dependency>
+            <groupId>org.hzero</groupId>
+            <artifactId>hzero-lite</artifactId>
+        </dependency>
+
+        <!-- 下面组件为非必须组件，可根据实际需要进行依赖 -->
+        <!-- 分布式调度模块 -->
+        <dependency>
+            <groupId>org.hzero</groupId>
+            <artifactId>hzero-scheduler-saas</artifactId>
+        </dependency>
+        <!-- 报表平台模块 -->
+        <dependency>
+            <groupId>org.hzero</groupId>
+            <artifactId>hzero-report-saas</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>slf4j-simple</artifactId>
+                    <groupId>org.slf4j</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- 接口平台模块
+        <dependency>
+            <groupId>org.hzero</groupId>
+            <artifactId>hzero-interface-saas</artifactId>
+        </dependency>-->
+        <!-- 工作流(自研版)模块
+        <dependency>
+            <groupId>org.hzero</groupId>
+            <artifactId>hzero-workflow</artifactId>
+            <scope>compile</scope>
+        </dependency>-->
+
+        <!-- HZERO插件-->
+        <!-- 平台-主数据模块 -->
+        <dependency>
+            <groupId>org.hzero.plugin</groupId>
+            <artifactId>platform-mdm-saas</artifactId>
+        </dependency>
+        <!-- 平台-业务组织模块 -->
+        <dependency>
+            <groupId>org.hzero.plugin</groupId>
+            <artifactId>platform-org-saas</artifactId>
+        </dependency>
+        <!-- 平台-高级检索 -->
+        <dependency>
+            <groupId>org.hzero.plugin</groupId>
+            <artifactId>platform-search-saas</artifactId>
+            <version>1.9.0.RELEASE</version>
+        </dependency>
+        <!-- 平台-甘特图组件 -->
+        <dependency>
+            <groupId>org.hzero.plugin</groupId>
+            <artifactId>platform-gantt-saas</artifactId>
+        </dependency>
+        <!-- 报表XDO插件 -->
+        <dependency>
+            <groupId>org.hzero.starter</groupId>
+            <artifactId>hzero-starter-report-xdo</artifactId>
+        </dependency>
+
+        <!-- 数据库驱动 -->
+        <dependency>
+            <artifactId>mysql-connector-java</artifactId>
+            <groupId>mysql</groupId>
+        </dependency>
+
+    </dependencies>
+
+    <repositories>
+        <repository>
+            <id>HzeroRelease</id>
+            <name>Hzero-Release Repository</name>
+            <url>http://nexus.saas.hand-china.com/content/repositories/Hzero-Release/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>HzeroSnapshot</id>
+            <name>Hzero-Snapshot Repository</name>
+            <url>http://nexus.saas.hand-china.com/content/repositories/Hzero-Snapshot/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+                <updatePolicy>always</updatePolicy>
+            </snapshots>
+        </repository>
+    </repositories>
+
+</project>
+
